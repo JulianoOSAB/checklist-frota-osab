@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Checklist de Frota OSAB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #F2F3F5;
+    --surface: #FFFFFF;
+    --surface-sunken: #EAECEF;
+    --border: #DBDFE4;
+    --ink: #1B2333;
+    --ink-muted: #5B6473;
+    --ink-faint: #8890A0;
+    --accent: #8C6A31;
+    --accent-strong: #6E5324;
+    --accent-tint: #F1E7D3;
+    --on-accent: #FFFFFF;
+    --success: #2F7A55;
+    --success-bg: #E4F3EA;
+    --success-border: #BEE0CC;
+    --overdue: #9E3B32;
+    --overdue-bg: #F7E7E5;
+    --overdue-border: #E7BFB9;
+    --duesoon: #93641C;
+    --duesoon-bg: #FBF0DC;
+    --duesoon-border: #EDD6A4;
+    --shadow: 0 1px 2px rgba(27,35,51,0.06), 0 6px 20px rgba(27,35,51,0.07);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151C;
+      --surface: #1B202B;
+      --surface-sunken: #232A37;
+      --border: #333B4A;
+      --ink: #ECEBE5;
+      --ink-muted: #A6ADBB;
+      --ink-faint: #757E8F;
+      --accent: #D2AA66;
+      --accent-strong: #E6C081;
+      --accent-tint: #362B18;
+      --on-accent: #1B1508;
+      --success: #63B78A;
+      --success-bg: #16281F;
+      --success-border: #2A4A38;
+      --overdue: #E28E82;
+      --overdue-bg: #2E1B19;
+      --overdue-border: #522F2A;
+      --duesoon: #E0B667;
+      --duesoon-bg: #2D2311;
+      --duesoon-border: #4C3B1C;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #12151C;
+    --surface: #1B202B;
+    --surface-sunken: #232A37;
+    --border: #333B4A;
+    --ink: #ECEBE5;
+    --ink-muted: #A6ADBB;
+    --ink-faint: #757E8F;
+    --accent: #D2AA66;
+    --accent-strong: #E6C081;
+    --accent-tint: #362B18;
+    --on-accent: #1B1508;
+    --success: #63B78A;
+    --success-bg: #16281F;
+    --success-border: #2A4A38;
+    --overdue: #E28E82;
+    --overdue-bg: #2E1B19;
+    --overdue-border: #522F2A;
+    --duesoon: #E0B667;
+    --duesoon-bg: #2D2311;
+    --duesoon-border: #4C3B1C;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 24px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    padding-bottom: 96px;
+  }
+
+  a { color: var(--accent-strong); }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .masthead {
+    background: linear-gradient(180deg, var(--ink) 0%, #262F42 100%);
+    color: #F3F1EA;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  .masthead .eyebrow {
+    font-family: "Work Sans", sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C9B98C;
+    margin: 0 0 8px;
+  }
+  .masthead h1 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(24px, 6vw, 30px);
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .masthead .sub {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: #C7CCDA;
+  }
+
+  main { padding-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+
+  .card h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .card .card-hint {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="number"] {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--surface-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+  .field input.has-error {
+    border-color: var(--overdue);
+  }
+  .field .error-msg {
+    display: none;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--overdue);
+  }
+  .field.invalid .error-msg { display: block; }
+  .field.invalid input { border-color: var(--overdue); }
+
+  .oil-box {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-sunken);
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .oil-box .oil-figure {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .oil-box.state-ok { }
+  .oil-box.state-duesoon { background: var(--duesoon-bg); border-color: var(--duesoon-border); color: var(--duesoon); }
+  .oil-box.state-overdue { background: var(--overdue-bg); border-color: var(--overdue-border); color: var(--overdue); }
+  .oil-box.state-empty { color: var(--ink-faint); font-style: italic; }
+
+  .photos-section h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 2px 4px 4px;
+  }
+  .photos-section .card-hint { margin: 0 4px 14px; font-size: 13px; color: var(--ink-muted); }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 4px 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--surface-sunken);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-count { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 380px) {
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+
+  .photo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .photo-card.is-done { border-color: var(--success-border); }
+
+  .photo-card .thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+  }
+  .photo-card.is-done .thumb { border-style: solid; }
+  .photo-card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-card .thumb .placeholder-icon {
+    color: var(--ink-faint);
+    width: 30px;
+    height: 30px;
+  }
+
+  .photo-card .label-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .photo-card .item-label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .chip {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--surface-sunken);
+    color: var(--ink-faint);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .chip.chip-done {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: var(--success-border);
+  }
+
+  .photo-card .capture-btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-sunken);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .photo-card.is-done .capture-btn {
+    background: transparent;
+    color: var(--accent-strong);
+    border-color: var(--accent);
+  }
+  .photo-card .capture-btn:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .action-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px rgba(27,35,51,0.08);
+  }
+  .action-bar .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+  .btn-generate {
+    flex: 1;
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .btn-generate:hover { background: var(--accent-strong); }
+  .btn-generate:active { transform: scale(0.99); }
+  .btn-generate:disabled { opacity: 0.6; cursor: progress; }
+
+  .btn-clear {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 12px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    z-index: 60;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.toast-error { background: var(--overdue); color: #fff; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15, 18, 26, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 80;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 24px; }
+  }
+  .modal-sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 640px;
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) {
+    .modal-sheet { border-radius: var(--radius-lg); max-height: 85vh; }
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-header h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .modal-close {
+    font: inherit;
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-body p { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+  .pdf-frame-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-sunken);
+    flex: 1;
+    min-height: 340px;
+  }
+  .pdf-frame-wrap iframe { width: 100%; height: 100%; min-height: 340px; border: none; display: block; }
+  .modal-actions { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); }
+  .btn-save {
+    flex: 1;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    cursor: pointer;
+  }
+  .btn-save:disabled { opacity: 0.55; cursor: default; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">OSAB &middot; Gestão de Frota</p>
+    <h1>Checklist de Frota OSAB</h1>
+    <p class="sub">Vistoria do veículo antes da saída</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="dados-heading">
+      <h2 id="dados-heading">Dados da vistoria</h2>
+      <p class="card-hint">Preencha os dados do agente e da viatura.</p>
+
+      <div class="field" id="field-nome">
+        <label for="input-nome">Nome do agente</label>
+        <input type="text" id="input-nome" autocomplete="name" placeholder="Ex.: João da Silva" />
+        <p class="error-msg">Informe o nome do agente.</p>
+      </div>
+
+      <div class="field" id="field-viatura">
+        <label for="input-viatura">Viatura</label>
+        <input type="text" id="input-viatura" placeholder="Ex.: Placa ou identificação da viatura" />
+        <p class="error-msg">Informe a viatura.</p>
+      </div>
+
+      <div class="field" id="field-km">
+        <label for="input-km">Quilometragem atual</label>
+        <input type="number" id="input-km" inputmode="numeric" min="0" step="1" placeholder="Ex.: 45230" />
+        <p class="error-msg">Informe a quilometragem atual.</p>
+      </div>
+
+      <div class="field">
+        <label id="oil-label">Próxima troca de óleo</label>
+        <div class="oil-box state-empty" id="oil-box" role="status" aria-labelledby="oil-label">
+          Informe a quilometragem atual para calcular.
+        </div>
+      </div>
+    </section>
+
+    <section class="photos-section" aria-labelledby="fotos-heading">
+      <h2 id="fotos-heading">Registro fotográfico</h2>
+      <p class="card-hint">Toque em cada item para abrir a câmera e anexar a foto correspondente.</p>
+      <div class="progress-row">
+        <span class="progress-count" id="progress-count">0 de 10 fotos</span>
+        <span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span>
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="action-bar">
+  <div class="inner">
+    <button type="button" class="btn-clear" id="clear-btn">Limpar</button>
+    <button type="button" class="btn-generate" id="generate-btn">Gerar PDF</button>
+  </div>
+</div>
+
+<div id="toast-root" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PHOTO_ITEMS = [
+    { id: "km",                  label: "Quilometragem" },
+    { id: "frente",               label: "Frente da viatura" },
+    { id: "lateral_motorista",    label: "Lateral do motorista" },
+    { id: "fundo",                 label: "Fundo da viatura" },
+    { id: "mala",                  label: "Mala da viatura" },
+    { id: "lateral_passageiro",   label: "Lateral do passageiro" },
+    { id: "motor",                  label: "Motor" },
+    { id: "agua_arrefecimento",  label: "Água de arrefecimento" },
+    { id: "oleo_motor",           label: "Óleo do motor" },
+    { id: "fluido_freio",         label: "Fluido de freio" }
+  ];
+
+  var state = {
+    nome: "",
+    viatura: "",
+    km: null,
+    photos: {} // id -> { bytes: Uint8Array, width, height, dataUrl, capturedAt }
+  };
+
+  // ---------- Oil change calculation ----------
+  function computeOilChange(mileage) {
+    if (mileage === null || mileage === undefined || isNaN(mileage) || mileage < 0) return null;
+    var interval = 10000;
+    var remainder = mileage % interval;
+    var remaining = remainder === 0 ? 0 : interval - remainder;
+    var nextAt = mileage + remaining;
+    return { remaining: remaining, nextAt: nextAt, dueNow: remaining === 0 };
+  }
+
+  function fmt(n) { return n.toLocaleString("pt-BR"); }
+
+  function renderOilBox() {
+    var box = document.getElementById("oil-box");
+    var result = computeOilChange(state.km);
+    if (!result) {
+      box.className = "oil-box state-empty";
+      box.textContent = "Informe a quilometragem atual para calcular.";
+      return;
+    }
+    if (result.dueNow) {
+      box.className = "oil-box state-overdue";
+      box.innerHTML = 'Troca de óleo <strong>vencida agora</strong> — realizar imediatamente aos <span class="oil-figure">' + fmt(state.km) + '</span> km.';
+    } else if (result.remaining <= 500) {
+      box.className = "oil-box state-duesoon";
+      box.innerHTML = 'Faltam <span class="oil-figure">' + fmt(result.remaining) + '</span> km &middot; próxima troca prevista aos ' + fmt(result.nextAt) + ' km.';
+    } else {
+      box.className = "oil-box state-ok";
+      box.innerHTML = 'Faltam <span class="oil-figure">' + fmt(result.remaining) + '</span> km &middot; próxima troca prevista aos ' + fmt(result.nextAt) + ' km.';
+    }
+  }
+
+  // ---------- Form fields ----------
+  var inputNome = document.getElementById("input-nome");
+  var inputViatura = document.getElementById("input-viatura");
+  var inputKm = document.getElementById("input-km");
+
+  inputNome.addEventListener("input", function () {
+    state.nome = inputNome.value;
+    clearFieldError("field-nome");
+  });
+  inputViatura.addEventListener("input", function () {
+    state.viatura = inputViatura.value;
+    clearFieldError("field-viatura");
+  });
+  inputKm.addEventListener("input", function () {
+    var v = inputKm.value === "" ? null : parseInt(inputKm.value, 10);
+    state.km = (v === null || isNaN(v)) ? null : v;
+    clearFieldError("field-km");
+    renderOilBox();
+  });
+
+  function setFieldError(fieldId) {
+    document.getElementById(fieldId).classList.add("invalid");
+  }
+  function clearFieldError(fieldId) {
+    document.getElementById(fieldId).classList.remove("invalid");
+  }
+
+  // ---------- Photo grid ----------
+  var photoGrid = document.getElementById("photo-grid");
+
+  function placeholderIconSvg() {
+    return '<svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
+  }
+
+  PHOTO_ITEMS.forEach(function (item) {
+    var card = document.createElement("div");
+    card.className = "photo-card";
+    card.id = "photo-card-" + item.id;
+
+    var inputId = "file-" + item.id;
+    card.innerHTML =
+      '<div class="thumb" id="thumb-' + item.id + '">' + placeholderIconSvg() + '</div>' +
+      '<div class="label-row">' +
+        '<span class="item-label">' + item.label + '</span>' +
+        '<span class="chip" id="chip-' + item.id + '">Pendente</span>' +
+      '</div>' +
+      '<button type="button" class="capture-btn" id="btn-' + item.id + '">Tirar foto</button>' +
+      '<input type="file" accept="image/*" capture="environment" class="visually-hidden" id="' + inputId + '" aria-label="Foto: ' + item.label + '" />';
+
+    photoGrid.appendChild(card);
+
+    var fileInput = card.querySelector("#" + inputId);
+    var captureBtn = card.querySelector("#btn-" + item.id);
+    captureBtn.addEventListener("click", function () { fileInput.click(); });
+    fileInput.addEventListener("change", function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      captureBtn.disabled = true;
+      captureBtn.textContent = "Processando...";
+      processPhotoFile(file).then(function (data) {
+        state.photos[item.id] = data;
+        renderPhotoCard(item);
+        renderProgress();
+      }).catch(function (err) {
+        console.error("Erro ao processar foto", err);
+        showToast("Não foi possível processar a foto. Tente novamente.", true);
+      }).finally(function () {
+        captureBtn.disabled = false;
+        fileInput.value = "";
+      });
+    });
+  });
+
+  function renderPhotoCard(item) {
+    var data = state.photos[item.id];
+    var card = document.getElementById("photo-card-" + item.id);
+    var thumb = document.getElementById("thumb-" + item.id);
+    var chip = document.getElementById("chip-" + item.id);
+    var btn = document.getElementById("btn-" + item.id);
+    if (data) {
+      card.classList.add("is-done");
+      thumb.innerHTML = '<img src="' + data.dataUrl + '" alt="Foto: ' + item.label + '" />';
+      chip.textContent = "Capturado";
+      chip.classList.add("chip-done");
+      btn.textContent = "Refazer foto";
+    } else {
+      card.classList.remove("is-done");
+      thumb.innerHTML = placeholderIconSvg();
+      chip.textContent = "Pendente";
+      chip.classList.remove("chip-done");
+      btn.textContent = "Tirar foto";
+    }
+  }
+
+  function renderProgress() {
+    var total = PHOTO_ITEMS.length;
+    var done = Object.keys(state.photos).length;
+    document.getElementById("progress-count").textContent = done + " de " + total + " fotos";
+    document.getElementById("progress-fill").style.width = Math.round((done / total) * 100) + "%";
+  }
+
+  // ---------- Photo processing (resize + compress + orient) ----------
+  function processPhotoFile(file) {
+    var MAX_DIM = 1000;
+    var QUALITY = 0.72;
+
+    function getBitmap() {
+      if (window.createImageBitmap) {
+        return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () {
+          return createImageBitmap(file);
+        });
+      }
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    return getBitmap().then(function (bitmap) {
+      var srcW = bitmap.width, srcH = bitmap.height;
+      var scale = Math.min(1, MAX_DIM / Math.max(srcW, srcH));
+      var outW = Math.max(1, Math.round(srcW * scale));
+      var outH = Math.max(1, Math.round(srcH * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = outW;
+      canvas.height = outH;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, outW, outH);
+      if (bitmap.close) bitmap.close();
+
+      var dataUrl = canvas.toDataURL("image/jpeg", QUALITY);
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error("toBlob failed")); return; }
+          blob.arrayBuffer().then(function (buf) {
+            resolve({
+              bytes: new Uint8Array(buf),
+              width: outW,
+              height: outH,
+              dataUrl: dataUrl,
+              capturedAt: new Date()
+            });
+          }).catch(reject);
+        }, "image/jpeg", QUALITY);
+      });
+    });
+  }
+
+  // ---------- Minimal PDF writer (no external deps) ----------
+  function latin1(str) {
+    var arr = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xFF;
+    return arr;
+  }
+  function concatBytes(list) {
+    var total = 0;
+    for (var i = 0; i < list.length; i++) total += list[i].length;
+    var out = new Uint8Array(total);
+    var off = 0;
+    for (var j = 0; j < list.length; j++) { out.set(list[j], off); off += list[j].length; }
+    return out;
+  }
+  function escapePdfText(str) {
+    return String(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+
+  function PDFBuilder() {
+    this.chunks = [];
+    this.offset = 0;
+    this.objOffsets = [];
+    this._push(latin1("%PDF-1.4\n"));
+    this._push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  }
+  PDFBuilder.prototype._push = function (bytes) {
+    this.chunks.push(bytes);
+    this.offset += bytes.length;
+  };
+  PDFBuilder.prototype.reserveObject = function () {
+    this.objOffsets.push(-1);
+    return this.objOffsets.length;
+  };
+  PDFBuilder.prototype.writeReservedObject = function (num, bodyStr) {
+    this.objOffsets[num - 1] = this.offset;
+    this._push(latin1(num + " 0 obj\n" + bodyStr + "\nendobj\n"));
+  };
+  PDFBuilder.prototype.writeReservedStreamObject = function (num, dictStr, streamBytes) {
+    this.objOffsets[num - 1] = this.offset;
+    this._push(latin1(num + " 0 obj\n" + dictStr + "\nstream\n"));
+    this._push(streamBytes);
+    this._push(latin1("\nendstream\nendobj\n"));
+  };
+  PDFBuilder.prototype.addObject = function (bodyStr) {
+    var n = this.reserveObject();
+    this.writeReservedObject(n, bodyStr);
+    return n;
+  };
+  PDFBuilder.prototype.addStreamObject = function (dictStr, bytes) {
+    var n = this.reserveObject();
+    this.writeReservedStreamObject(n, dictStr, bytes);
+    return n;
+  };
+  PDFBuilder.prototype.finalize = function (rootNum) {
+    var xrefOffset = this.offset;
+    var xref = "xref\n0 " + (this.objOffsets.length + 1) + "\n0000000000 65535 f \n";
+    for (var i = 0; i < this.objOffsets.length; i++) {
+      var off = this.objOffsets[i];
+      xref += String(off).padStart(10, "0") + " 00000 n \n";
+    }
+    this._push(latin1(xref));
+    this._push(latin1("trailer\n<</Size " + (this.objOffsets.length + 1) + "/Root " + rootNum + " 0 R>>\nstartxref\n" + xrefOffset + "\n%%EOF"));
+    return concatBytes(this.chunks);
+  };
+
+  var PAGE_W = 595.28, PAGE_H = 841.89, MARGIN = 42;
+
+  function buildChecklistPdf(formState) {
+    var pdf = new PDFBuilder();
+    var catalogNum = pdf.reserveObject();
+    var pagesNum = pdf.reserveObject();
+    var fontRegNum = pdf.addObject("<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>");
+    var fontBoldNum = pdf.addObject("<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>");
+
+    var pageNums = [];
+    var curOps = [];
+    var curXObjects = {}; // name -> objnum
+    var curImgCount = 0;
+    var topY = 0;
+    var pageIndex = 0;
+
+    function flushPage() {
+      pageIndex++;
+      // footer (fixed distance from the bottom edge of the page)
+      var footerY = 24;
+      curOps.push(textOpAbs(MARGIN, footerY, "F1", 8.5, "Checklist de Frota OSAB", [0.55,0.58,0.65]));
+      var pageLabel = "Página " + pageIndex;
+      curOps.push(textOpAbs(PAGE_W - MARGIN - (pageLabel.length * 4.2), footerY, "F1", 8.5, pageLabel, [0.55,0.58,0.65]));
+
+      var contentStr = curOps.join("\n");
+      var contentBytes = latin1(contentStr);
+      var contentObjNum = pdf.addStreamObject("<</Length " + contentBytes.length + ">>", contentBytes);
+
+      var xobjEntries = [];
+      Object.keys(curXObjects).forEach(function (name) {
+        xobjEntries.push("/" + name + " " + curXObjects[name] + " 0 R");
+      });
+      var resources = "<</Font<</F1 " + fontRegNum + " 0 R/F2 " + fontBoldNum + " 0 R>>" +
+        (xobjEntries.length ? "/XObject<<" + xobjEntries.join(" ") + ">>" : "") + ">>";
+
+      var pageNum = pdf.reserveObject();
+      pdf.writeReservedObject(pageNum,
+        "<</Type/Page/Parent " + pagesNum + " 0 R/MediaBox[0 0 " + PAGE_W + " " + PAGE_H + "]/Resources " + resources + "/Contents " + contentObjNum + " 0 R>>"
+      );
+      pageNums.push(pageNum);
+
+      curOps = [];
+      curXObjects = {};
+      curImgCount = 0;
+      topY = MARGIN;
+    }
+
+    function ensureSpace(h) {
+      if (topY + h > PAGE_H - MARGIN - 18) {
+        flushPage();
+        topY = MARGIN;
+      }
+    }
+
+    function textOpAbs(x, pdfY, font, size, text, rgb) {
+      var colorOp = rgb ? (rgb[0].toFixed(3) + " " + rgb[1].toFixed(3) + " " + rgb[2].toFixed(3) + " rg ") : "";
+      return "q " + colorOp + "BT /" + font + " " + size + " Tf 1 0 0 1 " + x.toFixed(2) + " " + pdfY.toFixed(2) + " Tm (" + escapePdfText(text) + ") Tj ET Q";
+    }
+    function textOp(x, topLineY, font, size, text, rgb) {
+      var pdfY = PAGE_H - topLineY - size;
+      return textOpAbs(x, pdfY, font, size, text, rgb);
+    }
+
+    function drawText(x, size, text, opts) {
+      opts = opts || {};
+      var font = opts.bold ? "F2" : "F1";
+      ensureSpace(size + (opts.gapAfter !== undefined ? opts.gapAfter : 6));
+      curOps.push(textOp(x, topY, font, size, text, opts.color));
+      topY += size + (opts.gapAfter !== undefined ? opts.gapAfter : 6);
+    }
+
+    function drawRule() {
+      ensureSpace(10);
+      var y = PAGE_H - topY - 4;
+      curOps.push("q 0.86 0.87 0.89 RG 0.75 w " + MARGIN + " " + y.toFixed(2) + " m " + (PAGE_W - MARGIN) + " " + y.toFixed(2) + " l S Q");
+      topY += 12;
+    }
+
+    function registerImage(bytes, w, h) {
+      var dict = "<</Type/XObject/Subtype/Image/Width " + w + "/Height " + h + "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + bytes.length + ">>";
+      return pdf.addStreamObject(dict, bytes);
+    }
+
+    // ----- Header -----
+    drawText(MARGIN, 19, "Checklist de Frota OSAB", { bold: true, gapAfter: 4 });
+    drawText(MARGIN, 10.5, "Emitido em " + new Date().toLocaleString("pt-BR"), { color: [0.4,0.44,0.52], gapAfter: 14 });
+
+    drawRule();
+    topY += 4;
+
+    function kv(label, value, opts) {
+      opts = opts || {};
+      ensureSpace(15);
+      var y = topY;
+      curOps.push(textOp(MARGIN, y, "F2", 10.5, label + ":", [0.28,0.31,0.38]));
+      curOps.push(textOp(MARGIN + 150, y, "F1", 10.5, value, opts.color || [0.10,0.13,0.20]));
+      topY += 17;
+    }
+
+    kv("Nome do agente", formState.nome || "Não informado");
+    kv("Viatura", formState.viatura || "Não informada");
+    kv("Quilometragem atual", formState.km !== null ? fmt(formState.km) + " km" : "Não informada");
+
+    var oil = computeOilChange(formState.km);
+    var oilText = "Não foi possível calcular";
+    var oilColor = [0.4,0.44,0.52];
+    if (oil) {
+      if (oil.dueNow) {
+        oilText = "Vencida agora (aos " + fmt(formState.km) + " km)";
+        oilColor = [0.62, 0.23, 0.20];
+      } else {
+        oilText = "Faltam " + fmt(oil.remaining) + " km (prevista aos " + fmt(oil.nextAt) + " km)";
+        oilColor = oil.remaining <= 500 ? [0.58, 0.39, 0.11] : [0.18, 0.48, 0.33];
+      }
+    }
+    kv("Próxima troca de óleo", oilText, { color: oilColor });
+
+    topY += 6;
+    drawRule();
+    topY += 6;
+
+    drawText(MARGIN, 13.5, "Registro fotográfico", { bold: true, gapAfter: 10 });
+
+    // ----- Photo grid: 2 columns -----
+    var gap = 14;
+    var cellW = (PAGE_W - 2 * MARGIN - gap) / 2;
+    var labelH = 13;
+    var imgMaxH = 160;
+    var rowH = labelH + imgMaxH + 16;
+
+    for (var i = 0; i < PHOTO_ITEMS.length; i += 2) {
+      ensureSpace(rowH);
+      var rowTop = topY;
+      for (var col = 0; col < 2; col++) {
+        var item = PHOTO_ITEMS[i + col];
+        if (!item) continue;
+        var cellX = MARGIN + col * (cellW + gap);
+        curOps.push(textOp(cellX, rowTop, "F2", 9.5, item.label, [0.15,0.18,0.25]));
+
+        var data = formState.photos[item.id];
+        var boxTop = rowTop + labelH + 4;
+        if (data) {
+          var scale = Math.min(cellW / data.width, imgMaxH / data.height);
+          var dW = data.width * scale, dH = data.height * scale;
+          var offX = (cellW - dW) / 2, offY = (imgMaxH - dH) / 2;
+          var imgX = cellX + offX;
+          var imgTop = boxTop + offY;
+          var imgPdfY = PAGE_H - imgTop - dH;
+          var imgObjNum = registerImage(data.bytes, data.width, data.height);
+          var name = "Im" + (++curImgCount);
+          curXObjects[name] = imgObjNum;
+          curOps.push("q " + dW.toFixed(2) + " 0 0 " + dH.toFixed(2) + " " + imgX.toFixed(2) + " " + imgPdfY.toFixed(2) + " cm /" + name + " Do Q");
+          // thin border around image
+          curOps.push("q 0.85 0.86 0.88 RG 0.6 w " + imgX.toFixed(2) + " " + imgPdfY.toFixed(2) + " " + dW.toFixed(2) + " " + dH.toFixed(2) + " re S Q");
+        } else {
+          var boxPdfY = PAGE_H - boxTop - imgMaxH;
+          curOps.push("q 0.90 0.72 0.68 RG [3 2] 0 d 0.8 w " + cellX.toFixed(2) + " " + boxPdfY.toFixed(2) + " " + cellW.toFixed(2) + " " + imgMaxH.toFixed(2) + " re S Q");
+          curOps.push(textOp(cellX + 8, boxTop + imgMaxH / 2 - 4, "F1", 9, "Sem foto anexada", [0.62, 0.24, 0.20]));
+        }
+      }
+      topY += rowH;
+    }
+
+    flushPage();
+
+    pdf.writeReservedObject(pagesNum, "<</Type/Pages/Kids[" + pageNums.map(function (n) { return n + " 0 R"; }).join(" ") + "]/Count " + pageNums.length + ">>");
+    pdf.writeReservedObject(catalogNum, "<</Type/Catalog/Pages " + pagesNum + " 0 R>>");
+
+    return pdf.finalize(catalogNum);
+  }
+
+  // ---------- Toast ----------
+  var toastTimer = null;
+  function showToast(msg, isError) {
+    var root = document.getElementById("toast-root");
+    root.innerHTML = "";
+    var el = document.createElement("div");
+    el.className = "toast" + (isError ? " toast-error" : "");
+    el.textContent = msg;
+    root.appendChild(el);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.remove(); }, 4200);
+  }
+
+  // ---------- Direct browser download (works in any regular browser tab, incl. Android Chrome) ----------
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  // ---------- Modal / preview ----------
+  var currentObjectUrl = null;
+
+  function openPreviewModal(blob, filename) {
+    if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+    var url = URL.createObjectURL(blob);
+    currentObjectUrl = url;
+
+    var root = document.getElementById("modal-root");
+    root.innerHTML =
+      '<div class="modal-backdrop" id="modal-backdrop">' +
+        '<div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+          '<div class="modal-header">' +
+            '<h3 id="modal-title">PDF gerado</h3>' +
+            '<button type="button" class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>' +
+          '</div>' +
+          '<div class="modal-body">' +
+            '<p>Confira a pré-visualização abaixo e toque em "Salvar PDF" para baixar o arquivo no aparelho.</p>' +
+            '<div class="pdf-frame-wrap"><iframe src="' + url + '" title="Pré-visualização do PDF"></iframe></div>' +
+          '</div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn-save" id="btn-save">Salvar PDF</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("modal-close").addEventListener("click", closePreviewModal);
+    document.getElementById("modal-backdrop").addEventListener("click", function (e) {
+      if (e.target.id === "modal-backdrop") closePreviewModal();
+    });
+
+    document.getElementById("btn-save").addEventListener("click", function () {
+      downloadBlob(blob, filename);
+      showToast("PDF salvo em Downloads.");
+    });
+  }
+
+  function closePreviewModal() {
+    document.getElementById("modal-root").innerHTML = "";
+    if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+  }
+
+  // ---------- Generate ----------
+  var generateBtn = document.getElementById("generate-btn");
+  generateBtn.addEventListener("click", function () {
+    var valid = true;
+    if (!state.nome || !state.nome.trim()) { setFieldError("field-nome"); valid = false; }
+    if (!state.viatura || !state.viatura.trim()) { setFieldError("field-viatura"); valid = false; }
+    if (state.km === null) { setFieldError("field-km"); valid = false; }
+    if (!valid) {
+      showToast("Preencha os dados obrigatórios antes de gerar o PDF.", true);
+      var firstInvalid = document.querySelector(".field.invalid input");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = "Gerando...";
+
+    setTimeout(function () {
+      try {
+        var bytes = buildChecklistPdf(state);
+        var blob = new Blob([bytes], { type: "application/pdf" });
+        var safeViatura = (state.viatura || "viatura").trim().replace(/[^a-zA-Z0-9-_]+/g, "-").slice(0, 40);
+        var dateTag = new Date().toISOString().slice(0, 10);
+        var filename = "checklist-frota-osab-" + safeViatura + "-" + dateTag + ".pdf";
+        openPreviewModal(blob, filename);
+      } catch (err) {
+        console.error("Erro ao gerar PDF", err);
+        showToast("Ocorreu um erro ao gerar o PDF. Tente novamente.", true);
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "Gerar PDF";
+      }
+    }, 30);
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    state = { nome: "", viatura: "", km: null, photos: {} };
+    inputNome.value = "";
+    inputViatura.value = "";
+    inputKm.value = "";
+    clearFieldError("field-nome");
+    clearFieldError("field-viatura");
+    clearFieldError("field-km");
+    renderOilBox();
+    PHOTO_ITEMS.forEach(renderPhotoCard);
+    renderProgress();
+    showToast("Formulário limpo.");
+  });
+
+  // ---------- Init ----------
+  renderOilBox();
+  renderProgress();
+})();
+</script>
+</body>
+</html>
